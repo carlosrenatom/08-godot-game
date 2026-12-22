@@ -1,0 +1,87 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.49, 0.78, 0.89, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "AVENTURA 2D"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Colete moedas, desvie dos inimigos e chegue ao portal."
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Center/VBox"]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Jogar"
+
+[node name="HowButton" type="Button" parent="Center/VBox"]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Como jogar"
+
+[node name="HowPanel" type="PanelContainer" parent="Center/VBox"]
+visible = false
+layout_mode = 2
+
+[node name="HowText" type="Label" parent="Center/VBox/HowPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Setas ou A/D: mover
+Espaço ou W: pular
+Pule em cima do inimigo para derrotá-lo.
+Esc: pausar. Cair ou tocar o inimigo tira 1 vida.
+Você tem 3 vidas por partida."
+
+[node name="HighScoreLabel" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Recorde: 0 pontos"
+horizontal_alignment = 1
+
+[node name="QuitButton" type="Button" parent="Center/VBox"]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Sair"
+
+[connection signal="pressed" from="Center/VBox/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Center/VBox/HowButton" to="." method="_on_how_pressed"]
+[connection signal="pressed" from="Center/VBox/QuitButton" to="." method="_on_menu_quit_pressed"]

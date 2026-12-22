@@ -1,0 +1,21 @@
+# Godot
+.import/
+export_presets.cfg
+# project.godot precisa ir para o repositório (é a configuração do projeto)
+
+# Arquivos gerados pelo editor / importação
+.godot/
+*.tmp
+
+# Saves locais (o jogo salva o recorde em user://, fora do repositório)
+# Nada de save é commitado por aqui.
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Python (scripts de validação)
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
