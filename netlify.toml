@@ -1,0 +1,4 @@
+[build]
+  base = "web-demo"
+  publish = "."
+  command = "cp ../scripts/player.gd source.txt"
