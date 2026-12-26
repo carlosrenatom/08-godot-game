@@ -176,14 +176,14 @@ export async function mount(panel,pt,signal){
     keys.add(key);
   }
 
-  const dialog=panel.closest('dialog');
-  dialog.addEventListener('keydown',event=>{
+  const game=panel.closest('#project-demo');
+  game.addEventListener('keydown',event=>{
     if(panel.closest('[hidden]') || !['ArrowLeft','ArrowRight','Space','ArrowUp'].includes(event.code)) return;
     if(event.code==='Space' && event.target.tagName==='BUTTON') return;
     event.preventDefault();
     press(event.code==='ArrowUp'?'Space':event.code);
   },{signal});
-  dialog.addEventListener('keyup',event=>keys.delete(event.code==='ArrowUp'?'Space':event.code),{signal});
+  game.addEventListener('keyup',event=>keys.delete(event.code==='ArrowUp'?'Space':event.code),{signal});
   window.addEventListener('blur',()=>keys.clear(),{signal});
   for(const button of panel.querySelectorAll('[data-key]')){
     button.onpointerdown=event=>{
